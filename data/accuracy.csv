@@ -1,0 +1,4 @@
+crop,method,trigger,cases,hint_right,always_sell_right,wait_hints,wait_hints_right
+Onion,average,0.12,303,78,83,72,28
+Soyabean,average,0.16,355,77,77,1,1
+Tomato,average,99.0,665,63,63,0,0

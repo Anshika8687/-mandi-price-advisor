@@ -1,0 +1,5 @@
+api_key.txt
+.venv/
+data/raw/
+__pycache__/
+files/
