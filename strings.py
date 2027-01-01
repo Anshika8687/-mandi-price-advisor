@@ -71,3 +71,58 @@ TEXT = {
         "distance_note": "अंतर सरळ रेषेतील अंदाजे आहे. जाण्यापूर्वी वाहतूक खर्च तपासा.",
     },
 }
+
+# Dashboard labels
+for _lang, _extra in {
+    "en": {"tagline": "Daily mandi prices to help you decide when and where to sell",
+           "overview": "Overview", "advice": "Crop advice", "accuracy": "Accuracy",
+           "markets": "Markets", "records": "Price records", "crops": "Crops",
+           "updated": "Data up to", "week": "vs a week earlier", "chart": "Price chart",
+           "hint_col": "Hint right", "always_col": "Always sell right",
+           "honest": "Test on the last 90 days. The hint is experimental: compare both columns."},
+    "mr": {"tagline": "कधी आणि कुठे विकायचे हे ठरवण्यासाठी रोजचे बाजारभाव",
+           "overview": "आढावा", "advice": "पीक सल्ला", "accuracy": "अचूकता",
+           "markets": "बाजार", "records": "भावाच्या नोंदी", "crops": "पिके",
+           "updated": "माहिती दिनांक", "week": "मागील आठवड्याच्या तुलनेत", "chart": "भाव आलेख",
+           "hint_col": "सल्ला बरोबर", "always_col": "लगेच विक्री बरोबर",
+           "honest": "मागील ९० दिवसांची चाचणी. सल्ला प्रायोगिक आहे: दोन्ही रकान्यांची तुलना करा."},
+}.items():
+    TEXT[_lang].update(_extra)
+
+# Hindi
+for _crop, _name in {"Onion": "प्याज़", "Soyabean": "सोयाबीन", "Tomato": "टमाटर"}.items():
+    CROPS[_crop]["hi"] = _name
+
+TEXT["hi"] = {
+    "title": "मंडी भाव सलाहकार",
+    "no_data": "अभी भाव की जानकारी नहीं है। पहले fetch.py और फिर clean.py चलाएँ।",
+    "crop": "फसल", "market": "मंडी",
+    "no_market": "इस फसल के लिए किसी मंडी में पर्याप्त नई जानकारी नहीं है।",
+    "daily": "रोज़ का भाव", "avg7": "7 दिन का औसत", "avg30": "30 दिन का औसत",
+    "axis": "₹ प्रति क्विंटल", "price_on": "{date} का भाव",
+    "per_quintal": "₹{price} प्रति क्विंटल", "next7": "अगले 7 दिन",
+    "run_forecast": "सलाह देखने के लिए src/forecast.py चलाएँ।",
+    "thin": "सलाह देने के लिए हाल के पर्याप्त भाव नहीं हैं।",
+    "wait_trend": "**रुकें।** पिछले 14 दिनों में भाव तेज़ी से बढ़े हैं।",
+    "wait_average": "**रुकें।** आज का भाव 30 दिन के औसत से काफ़ी कम है।",
+    "sell": "**अभी बेचें।** पुराने आँकड़ों में भाव {rise} से ज़्यादा बढ़ने का पक्का संकेत नहीं है।",
+    "tomato": "टमाटर जल्दी खराब होता है, इसलिए रुकने से पहले होने वाले नुकसान का ध्यान रखें।",
+    "score": "पुरानी जाँच में यह सलाह {hint}% बार सही रही। तुरंत बेचना {always}% बार सही रहा। यह सिर्फ़ अनुमान है।",
+    "nearby": "पास की मंडियाँ",
+    "add_market": "तुलना के लिए {market} को markets.csv में जोड़ें।",
+    "no_other": "इस फसल के लिए किसी और मंडी का हाल का भाव नहीं है।",
+    "unusual_low": "पहले जाँच लें: {market} का भाव पास की मंडियों से {gap} कम है।",
+    "unusual_high": "पहले जाँच लें: {market} का भाव पास की मंडियों से {gap} ज़्यादा है।",
+    "no_travel": "इनमें से किसी का भाव {market} से ज़्यादा नहीं है, इसलिए भाव के लिए दूर जाने की ज़रूरत नहीं।",
+    "pays_more": "{best} में {market} से ₹{more} प्रति क्विंटल ज़्यादा भाव है।",
+    "highest": "सबसे ज़्यादा भाव",
+    "row": "₹{price} प्रति क्विंटल, लगभग {km} किमी दूर, तारीख {date}",
+    "distance_note": "दूरी सीधी रेखा का अनुमान है। जाने से पहले ढुलाई का खर्च देखें।",
+    "tagline": "कब और कहाँ बेचें, यह तय करने के लिए रोज़ के मंडी भाव",
+    "overview": "एक नज़र में", "advice": "फसल सलाह", "accuracy": "सटीकता",
+    "markets": "मंडियाँ", "records": "भाव के रिकॉर्ड", "crops": "फसलें",
+    "updated": "जानकारी की तारीख", "week": "पिछले हफ़्ते की तुलना में", "chart": "भाव का ग्राफ़",
+    "hint_col": "सलाह सही", "always_col": "तुरंत बेचना सही",
+    "honest": "पिछले 90 दिनों की जाँच। सलाह प्रयोग के तौर पर है: दोनों आँकड़ों की तुलना करें।",
+}
+assert set(TEXT["hi"]) == set(TEXT["en"])

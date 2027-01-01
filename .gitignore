@@ -3,3 +3,4 @@ api_key.txt
 data/raw/
 __pycache__/
 files/
+data/feedback.csv
